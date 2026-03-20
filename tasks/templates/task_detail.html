@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <a href="/tasks/list">Home</a>
+    <h1>TASK DETAIL</h1>
+    
+    
+            <p><strong>Task:</strong> {{ task.name }}</p>
+            <p><strong>Due Date:</strong> {{ task.due_date }}</p>
+            <p><strong>Task Group:</strong> {{ task.task_group.name }}</p>
+            <img src="{{ task.task_image.url }}">
+
+            <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form }}
+    <input type="submit" name="submit" value="Save Form">
+    </form>
+
+
+        
+        <p><a href="{% url 'tasks:task-list' %}">Back to list</a></p>
+{% endblock %}
